@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concurrent – Veille marché</title>
+<link rel="stylesheet" href="assets/rapport.css">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html#onglet-concurrents">← Tous les concurrents</a>
+<h1 id="nom">Concurrent</h1>
+<p class="meta" id="focus"></p>
+<h3>Toutes les infos, de la plus récente à la plus ancienne</h3>
+<ol class="liste" id="signaux"><li class="muted">Chargement…</li></ol>
+<h3>Prix relevés</h3>
+<div id="prix"></div>
+</div>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const id = new URLSearchParams(location.search).get('c');
+  const c = CONCURRENTS.find(x => x.id === id);
+  if (!c) { document.getElementById('nom').textContent = 'Concurrent introuvable'; document.getElementById('signaux').innerHTML = ''; return; }
+  document.title = c.nom + ' – Veille marché';
+  document.getElementById('nom').textContent = c.nom;
+  document.getElementById('focus').textContent = c.focus;
+  const [signaux, prix] = await Promise.all([charger('data/signaux.json'), charger('data/prix.json')]);
+  const s = signauxDe(c, signaux).sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('signaux').innerHTML = s.length ? s.map(carteSignal).join('') : '<li class="muted">Aucune info pour l’instant. Les prochains rapports la compléteront.</li>';
+  const p = prix.filter(x => cite(x.marque, c.alias) || cite(x.produit, c.alias));
+  document.getElementById('prix').innerHTML = p.length ? graphiquePrix(p) + tableauPrix(p) : '<p class="muted">Aucun prix relevé pour ce concurrent.</p>';
+})();
+</script>
+</body>
+</html>

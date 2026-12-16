@@ -36,7 +36,8 @@
     return b;
   });
 
-  // Filtre de fiabilité
+  // Filtre de fiabilité (désactivable avec <body data-filtre="non">)
+  if (document.body.dataset.filtre !== 'non') {
   const filtre = document.createElement('div');
   filtre.className = 'filtre';
   filtre.innerHTML = '<span>Fiabilité :</span>' +
@@ -49,6 +50,7 @@
     const v = b.dataset.v;
     document.querySelectorAll('[data-fiab]').forEach(el => el.classList.toggle('cache-fiab', v !== 'tout' && !el.dataset.fiab.split(' ').includes(v)));
   });
+  }
 
   function ouvrir(id, maj) {
     sections.forEach((s, i) => { const on = s.id === id; s.hidden = !on; boutons[i].setAttribute('aria-selected', on); boutons[i].tabIndex = on ? 0 : -1; });

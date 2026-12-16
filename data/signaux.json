@@ -1,0 +1,82 @@
+[
+ {
+  "date": "2026-12-14",
+  "categorie": "Maison connectée et domotique",
+  "acteur": "Delta Dore",
+  "pays": "France",
+  "titre": "Delta Dore annonce un PSE de 51 postes (Bonnemain, Tinténiac), hors production",
+  "fiabilite": "🟢",
+  "impact": "Concurrent français fragilisé : opportunité de conquête d'installateurs et de talents",
+  "url": "https://vipress.net/delta-dore-va-supprimer-51-postes-en-france/"
+ },
+ {
+  "date": "2026-12-14",
+  "categorie": "Volets roulants",
+  "acteur": "Home Assistant / Matter",
+  "pays": "Europe",
+  "titre": "Home Assistant 2026.12 prend en charge les fermetures Matter 1.5 (portails, portes de garage, stores) ; aucun produit certifié à ce jour",
+  "fiabilite": "🟡",
+  "impact": "Fenêtre pour Somfy d'être le premier fabricant certifié Matter 1.5 fermetures",
+  "url": "https://matterhome.io/news/home-assistant-2026-12-matter-outlets-closures"
+ },
+ {
+  "date": "2026-12-14",
+  "categorie": "Volets roulants",
+  "acteur": "Becker-Antriebe",
+  "pays": "Allemagne",
+  "titre": "Environ 1 400 moteurs filaires Becker (E01, E25) pour 257 logements à Besigheim",
+  "fiabilite": "🟢",
+  "impact": "Becker gagne du collectif neuf en Allemagne avec du filaire, segment où Somfy doit défendre sa présence",
+  "url": "https://www.becker-antriebe.com/en/company/news/premium-roller-shutter-motors-for-257-apartments/"
+ },
+ {
+  "date": "2026-12-14",
+  "categorie": "Caméras de surveillance",
+  "acteur": "Ajax Systems",
+  "pays": "Europe",
+  "titre": "Ajax lance caméras varifocales (23/11), NVR H2D à IA (16/11) et app Ajax TV sur Fire TV (08/12)",
+  "fiabilite": "🟢",
+  "impact": "Ajax étoffe sa vidéo pro, à intégrer dans le suivi de l'offre sécurité Somfy",
+  "url": "https://ajax.systems/blog/category/releases/"
+ },
+ {
+  "date": "2026-12-14",
+  "categorie": "Visiophones et interphones",
+  "acteur": "Arlo / SwitchBot / Eufy",
+  "pays": "Europe",
+  "titre": "Vague de lancements de novembre : sonnettes vidéo Arlo 2K 3e gén., hub SwitchBot Hub 4, Eufy Tracklight Cam S1",
+  "fiabilite": "🟡",
+  "impact": "Pression prix et IA sur visiophones et hubs grand public",
+  "url": "https://www.t3.com/home-living/smart-home/smart-home-launches-november-2026"
+ },
+ {
+  "date": "2026-12-14",
+  "categorie": "Caméras de surveillance",
+  "acteur": "Apple (LG, Schneider)",
+  "pays": "Royaume-Uni",
+  "titre": "Apple Home Collection (caméras, sonnette, serrure, thermostats) en vente en décembre, au Royaume-Uni seulement en Europe",
+  "fiabilite": "🟡",
+  "impact": "Nouvel écosystème sans volets : intérêt de la compatibilité HomeKit/Matter de TaHoma",
+  "url": "https://www.galaxus.fr/en/page/apple-launches-home-collection-cameras-door-lock-and-thermostats-44080"
+ },
+ {
+  "date": "2026-12-14",
+  "categorie": "Alarmes et sécurité",
+  "acteur": "Verisure",
+  "pays": "Europe",
+  "titre": "Résultats T3 2026 : 6,47 M clients, consommation faible en France, GuardVision dans 12 marchés",
+  "fiabilite": "🟢",
+  "impact": "Concurrent sécurité solide malgré un marché français plus faible",
+  "url": "https://www.prnewswire.com/news-releases/verisure-q3-2026-results-302927576.html"
+ },
+ {
+  "date": "2026-12-14",
+  "categorie": "Portails",
+  "acteur": "Cardin / Dirickx",
+  "pays": "France",
+  "titre": "Noven, motorisation de portail coulissant cachée dans le poteau, sur batterie",
+  "fiabilite": "🟡",
+  "impact": "Innovation intégrée côté fabricant de portails, qui contourne les moteurs du marché",
+  "url": "https://www.batiweb.com/actualites/nouveaux-produits-du-btp/dirickx-cardin-noven-motorisation-portail-invisible-49468"
+ }
+]
