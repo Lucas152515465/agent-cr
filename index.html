@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille marché – motorisation &amp; maison connectée</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5f6b7a; --line:#dfe3e8; --accent:#c2410c; --bg:#fbfaf7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  header, main, footer { max-width:780px; margin:0 auto; padding:0 20px; }
+  header { padding-top:56px; padding-bottom:28px; border-bottom:2px solid var(--ink); }
+  .kicker { font:600 12px/1 system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:34px; line-height:1.15; margin:10px 0 12px; font-weight:700; }
+  header p { color:var(--muted); margin:0; font-size:17px; }
+  h2 { font:600 13px/1 system-ui, sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:36px 0 8px; }
+  ol { list-style:none; padding:0; margin:0; }
+  li { border-bottom:1px solid var(--line); }
+  li a { display:flex; justify-content:space-between; gap:16px; padding:16px 0; color:inherit; text-decoration:none; }
+  li a:hover .t { color:var(--accent); }
+  .t { font-size:19px; }
+  .d { font:14px/1.9 system-ui, sans-serif; color:var(--muted); white-space:nowrap; }
+  .s { display:block; font:14px/1.5 system-ui, sans-serif; color:var(--muted); margin-top:4px; }
+  .empty { color:var(--muted); padding:16px 0; }
+  footer { padding:40px 20px 60px; font:13px/1.5 system-ui, sans-serif; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Veille hebdomadaire · Europe</div>
+  <h1>Motorisation &amp; maison connectée</h1>
+  <p>Volets, stores, portails, portes de garage, sécurité, domotique : actualités, concurrents, prix, brevets et appels d'offres. Un rapport chaque lundi.</p>
+</header>
+<main>
+  <h2>Rapports</h2>
+  <ol id="liste"><li class="empty">Chargement…</li></ol>
+</main>
+<footer>Sources citées dans chaque rapport, avec leur niveau de fiabilité (🟢 confirmé · 🟡 probable · 🔴 à vérifier).</footer>
+<script>
+fetch('rapports/index.json', {cache:'no-store'})
+  .then(r => r.json())
+  .then(items => {
+    const ol = document.getElementById('liste');
+    items.sort((a,b) => b.date.localeCompare(a.date));
+    if (!items.length) { ol.innerHTML = '<li class="empty">Aucun rapport pour l\'instant.</li>'; return; }
+    ol.innerHTML = items.map(it => {
+      const d = new Date(it.date + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+      const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      return `<li><a href="rapports/${encodeURIComponent(it.fichier)}"><span><span class="t">${esc(it.titre)}</span><span class="s">${esc(it.resume)}</span></span><span class="d">${d}</span></a></li>`;
+    }).join('');
+  })
+  .catch(() => { document.getElementById('liste').innerHTML = '<li class="empty">Liste indisponible.</li>'; });
+</script>
+</body>
+</html>
