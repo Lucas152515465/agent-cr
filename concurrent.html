@@ -8,12 +8,14 @@
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="index.html#onglet-concurrents">← Tous les concurrents</a>
-<h1 id="nom">Concurrent</h1>
-<p class="meta" id="focus"></p>
-<h3>Toutes les infos, de la plus récente à la plus ancienne</h3>
-<ol class="liste liste-signaux" id="signaux"><li class="muted">Chargement…</li></ol>
-<h3>Prix relevés</h3>
+<header class="entete">
+  <div class="marque"><b>Veille Somfy</b><a class="back" href="index.html#onglet-concurrents">← Tous les concurrents</a></div>
+  <h1 id="nom">Concurrent</h1>
+  <p class="meta" id="focus"></p>
+</header>
+<h2 style="margin-top:0">Historique des infos</h2>
+<ol class="liste liste-signaux" id="signaux"><li class="vide">Chargement…</li></ol>
+<h2>Prix relevés</h2>
 <div id="prix"></div>
 </div>
 <script src="assets/site.js"></script>
@@ -27,7 +29,7 @@
   document.getElementById('focus').textContent = c.focus;
   const [signaux, prix] = await Promise.all([charger('data/signaux.json'), charger('data/prix.json')]);
   const s = signauxDe(c, signaux).sort((a, b) => b.date.localeCompare(a.date));
-  document.getElementById('signaux').innerHTML = s.length ? s.map(carteSignal).join('') : '<li class="muted">Aucune info pour l’instant. Les prochains rapports la compléteront.</li>';
+  document.getElementById('signaux').innerHTML = s.length ? s.map(carteSignal).join('') : '<li class="vide">Aucune info pour l’instant. Les prochains rapports la compléteront.</li>';
   const p = prix.filter(x => cite(x.marque, c.alias) || cite(x.produit, c.alias));
   document.getElementById('prix').innerHTML = p.length ? graphiquePrix(p) + tableauPrix(p) : '<p class="muted">Aucun prix relevé pour ce concurrent.</p>';
 })();

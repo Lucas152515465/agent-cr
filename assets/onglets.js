@@ -15,6 +15,20 @@
     if (f.length) el.dataset.fiab = f.join(' ');
   });
 
+  // Remplace les pastilles emoji par un mot lisible (Confirmé, Probable, À vérifier)
+  const MOTS = { '🟢': ['ok', 'Confirmé'], '🟡': ['moyen', 'Probable'], '🔴': ['bas', 'À vérifier'] };
+  const marcheur = document.createTreeWalker(document.querySelector('.wrap') || document.body, NodeFilter.SHOW_TEXT);
+  const noeuds = [];
+  while (marcheur.nextNode()) if (/[🟢🟡🔴]/u.test(marcheur.currentNode.nodeValue)) noeuds.push(marcheur.currentNode);
+  noeuds.forEach(n => {
+    const frag = document.createDocumentFragment();
+    n.nodeValue.split(/([🟢🟡🔴])/u).forEach(part => {
+      if (MOTS[part]) { const s = document.createElement('span'); s.className = 'fb ' + MOTS[part][0]; s.textContent = MOTS[part][1]; frag.append(s); }
+      else if (part) frag.append(part);
+    });
+    n.replaceWith(frag);
+  });
+
   // Barre d'onglets
   const nav = document.createElement('nav');
   nav.className = 'tabs';
@@ -40,8 +54,8 @@
   if (document.body.dataset.filtre !== 'non') {
   const filtre = document.createElement('div');
   filtre.className = 'filtre';
-  filtre.innerHTML = '<span>Fiabilité :</span>' +
-    [['tout', 'Tout'], ['confirme', '🟢 Confirmé'], ['probable', '🟡 Probable'], ['verifier', '🔴 À vérifier']]
+  filtre.innerHTML = '<span>Afficher :</span>' +
+    [['tout', 'Tout'], ['confirme', 'Confirmé'], ['probable', 'Probable'], ['verifier', 'À vérifier']]
       .map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === 'tout'}">${l}</button>`).join('');
   nav.after(filtre);
   filtre.addEventListener('click', e => {
@@ -61,6 +75,7 @@
     const j = e.key === 'ArrowRight' ? (i + 1) % boutons.length : e.key === 'ArrowLeft' ? (i - 1 + boutons.length) % boutons.length : -1;
     if (j >= 0) { boutons[j].focus(); boutons[j].click(); }
   });
+  addEventListener('hashchange', () => { const s = sections.find(x => '#' + x.id === location.hash); if (s) ouvrir(s.id, false); });
   const depart = sections.find(s => '#' + s.id === location.hash);
   ouvrir((depart || sections[0]).id, false);
 })();

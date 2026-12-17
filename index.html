@@ -3,36 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Veille marché – motorisation &amp; maison connectée</title>
+<title>Veille Somfy – motorisation et maison connectée</title>
 <link rel="stylesheet" href="assets/rapport.css">
 </head>
 <body data-filtre="non">
 <div class="wrap">
-<p class="meta" style="font:600 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Veille hebdomadaire · Europe</p>
-<h1>Motorisation &amp; maison connectée</h1>
-<p class="meta">Volets, stores, portails, portes de garage, sécurité, domotique : actualités, concurrents, prix, brevets et appels d’offres. Un rapport chaque lundi.</p>
+<header class="entete">
+  <div class="marque"><b>Veille Somfy</b><span id="maj"></span></div>
+  <h1>Ce qui bouge chez les concurrents</h1>
+  <p class="meta">Volets, stores, portails, garages, sécurité et domotique en Europe. Mis à jour chaque lundi.</p>
+</header>
 
-<section data-onglet="Rapports">
-  <ol class="liste" id="rapports"><li class="muted">Chargement…</li></ol>
-</section>
-
-<section data-onglet="Prix">
-  <h3>Évolution des prix publics</h3>
-  <div id="graphique"><p class="muted">Chargement…</p></div>
-  <h3>Détail du dernier relevé</h3>
-  <div id="tableau"></div>
+<section data-onglet="À retenir">
+  <div class="alaune" id="alaune"></div>
+  <p class="legende-fiab"><span class="fb ok">Confirmé</span> source officielle ou presse pro <span class="fb moyen">Probable</span> une seule source <span class="fb bas">À vérifier</span> non confirmé</p>
+  <div class="filtre" id="cats"></div>
+  <ol class="liste" id="infos"><li class="vide">Chargement…</li></ol>
+  <p class="small" style="margin-top:16px">Un sujet vous intéresse ? « Creuser ce sujet » : l’agent fait des recherches et vous envoie un dossier par email.</p>
 </section>
 
 <section data-onglet="Concurrents">
-  <p class="muted">Les 10 concurrents prioritaires. Cliquez sur une fiche pour voir toutes ses infos, semaine après semaine.</p>
-  <div class="grille" id="concurrents"></div>
+  <p class="muted">Les 10 concurrents suivis en priorité. Cliquez sur un nom pour voir tout son historique.</p>
+  <ul class="concurrents" id="concurrents"></ul>
   <h3>Autres acteurs cités</h3>
   <p id="autres" class="muted"></p>
 </section>
 
-<section data-onglet="Recherche" class="recherche">
-  <label for="q" class="muted">Chercher dans tous les rapports (acteur, produit, sujet…)</label>
-  <input id="q" type="search" placeholder="ex. Matter, Nice, PSE, portail…" autocomplete="off">
+<section data-onglet="Prix">
+  <h2 style="margin-top:0">Prix publics des moteurs</h2>
+  <div id="graphique"><p class="muted">Chargement…</p></div>
+  <h3>Dernier relevé</h3>
+  <div id="tableau"></div>
+</section>
+
+<section data-onglet="Rapports">
+  <p class="muted">Tous les rapports hebdomadaires, du plus récent au plus ancien.</p>
+  <ol class="liste" id="rapports"><li class="vide">Chargement…</li></ol>
+</section>
+
+<section data-onglet="Rechercher" class="recherche">
+  <label for="q" class="small">Chercher dans tous les rapports</label>
+  <input id="q" type="search" placeholder="Nice, Matter, portail, prix…" autocomplete="off">
   <p class="small" id="info"></p>
   <ol class="liste" id="resultats"></ol>
 </section>
@@ -42,21 +53,42 @@
 (async () => {
   const [rapports, signaux, prix] = await Promise.all([charger('rapports/index.json'), charger('data/signaux.json'), charger('data/prix.json')]);
   rapports.sort((a, b) => b.date.localeCompare(a.date));
+  signaux.sort((a, b) => b.date.localeCompare(a.date));
+  const dernier = rapports[0];
 
-  document.getElementById('rapports').innerHTML = rapports.length ? rapports.map(r =>
-    `<li class="rapport"><a href="rapports/${encodeURIComponent(r.fichier)}"><span><span class="t">${esc(r.titre)}</span><span class="sous">${esc(r.resume)}</span></span><span class="d">${esc(dateFr(r.date))}</span></a></li>`).join('')
-    : '<li class="muted">Aucun rapport pour l’instant.</li>';
+  if (dernier) {
+    document.getElementById('maj').textContent = 'Dernier rapport : ' + dateFr(dernier.date);
+    document.getElementById('alaune').innerHTML = `<span class="sur">Cette semaine</span><h2>${esc(dernier.titre.replace(/^Veille marché Somfy – /, '').replace(/^./, c => c.toUpperCase()))}</h2><p>${esc(dernier.resume)}</p><a href="rapports/${encodeURIComponent(dernier.fichier)}">Lire le rapport complet</a>`;
+  } else document.getElementById('alaune').remove();
+
+  // Infos récentes + filtre par catégorie
+  const infos = document.getElementById('infos');
+  infos.innerHTML = signaux.length ? signaux.slice(0, 40).map(carteSignal).join('') : '<li class="vide">Aucune info pour l’instant.</li>';
+  const cats = [...new Set(signaux.map(s => s.categorie))].sort();
+  const zone = document.getElementById('cats');
+  if (cats.length > 1) {
+    zone.innerHTML = ['Tout', ...cats].map((c, i) => `<button type="button" data-c="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
+    zone.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      zone.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      infos.querySelectorAll('li.info').forEach(li => li.classList.toggle('cache-cat', b.dataset.c !== 'Tout' && li.dataset.cat !== b.dataset.c));
+    });
+  } else zone.remove();
 
   document.getElementById('graphique').innerHTML = graphiquePrix(prix);
   document.getElementById('tableau').innerHTML = tableauPrix(prix);
 
   document.getElementById('concurrents').innerHTML = CONCURRENTS.map(c => {
-    const n = signauxDe(c, signaux).length;
-    return `<a class="carte" href="concurrent.html?c=${c.id}"><h3>${esc(c.nom)}</h3><span class="n">${n} info${n > 1 ? 's' : ''}</span><span class="f">${esc(c.focus)}</span></a>`;
+    const s = signauxDe(c, signaux), n = s.length;
+    return `<li><a href="concurrent.html?c=${c.id}"><span class="nom">${esc(c.nom)}</span><span class="f">${esc(c.focus)}</span><span class="n ${n ? 'oui' : ''}">${n ? n + ' info' + (n > 1 ? 's' : '') : 'Rien de neuf'}</span>${n ? `<span class="der">${esc(s[0].titre)}</span>` : ''}</a></li>`;
   }).join('');
   const prioritaires = s => CONCURRENTS.some(c => signauxDe(c, [s]).length);
   const autres = [...new Set(signaux.filter(s => !prioritaires(s)).map(s => s.acteur))].sort();
   document.getElementById('autres').textContent = autres.join(' · ') || 'Aucun pour l’instant.';
+
+  document.getElementById('rapports').innerHTML = rapports.length ? rapports.map(r =>
+    `<li class="rapport"><a href="rapports/${encodeURIComponent(r.fichier)}"><span><span class="t">${esc(r.titre)}</span><span class="sous">${esc(r.resume)}</span></span><span class="d">${esc(dateFr(r.date))}</span></a></li>`).join('')
+    : '<li class="vide">Aucun rapport pour l’instant.</li>';
 
   // Recherche : signaux de l'historique + texte intégral des rapports (chargé à la première recherche)
   let textes = null;
@@ -85,7 +117,7 @@
     res.innerHTML = trouves.slice(0, 60).map(({ r, b }) =>
       `<li><a href="rapports/${encodeURIComponent(r.fichier)}">${esc(r.titre)}</a><p class="extrait">${surligner(b.length > 400 ? b.slice(0, 400) + '…' : b, mots)}</p></li>`).join('');
   }
-  if (location.hash === '#onglet-recherche') q.focus();
+  if (location.hash === '#onglet-rechercher') q.focus();
 })();
 </script>
 <script src="assets/onglets.js"></script>
