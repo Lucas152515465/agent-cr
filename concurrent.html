@@ -12,7 +12,7 @@
 <h1 id="nom">Concurrent</h1>
 <p class="meta" id="focus"></p>
 <h3>Toutes les infos, de la plus récente à la plus ancienne</h3>
-<ol class="liste" id="signaux"><li class="muted">Chargement…</li></ol>
+<ol class="liste liste-signaux" id="signaux"><li class="muted">Chargement…</li></ol>
 <h3>Prix relevés</h3>
 <div id="prix"></div>
 </div>
@@ -32,5 +32,6 @@
   document.getElementById('prix').innerHTML = p.length ? graphiquePrix(p) + tableauPrix(p) : '<p class="muted">Aucun prix relevé pour ce concurrent.</p>';
 })();
 </script>
+<script src="assets/jaime.js"></script>
 </body>
 </html>
