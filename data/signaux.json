@@ -78,5 +78,85 @@
   "fiabilite": "🟡",
   "impact": "Innovation intégrée côté fabricant de portails, qui contourne les moteurs du marché",
   "url": "https://www.batiweb.com/actualites/nouveaux-produits-du-btp/dirickx-cardin-noven-motorisation-portail-invisible-49468"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Stores et protections solaires",
+  "acteur": "WAGO",
+  "pays": "Allemagne",
+  "titre": "WAGO rejoint Works with Home Assistant avec six modules Matter dont Home Blind Control (Thread et Wi-Fi) pour stores et volets filaires",
+  "fiabilite": "🟢",
+  "impact": "Des modules Matter génériques banalisent le pilotage des moteurs filaires : la valeur Somfy doit venir du moteur radio et des services",
+  "url": "https://www.home-assistant.io/blog/2026/12/10/wago-joins-works-with-home-assistant/"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Portes de garage",
+  "acteur": "Apple",
+  "pays": "Europe",
+  "titre": "HomeView 27.3 (10/12) : Siri peut désormais commander serrures et motorisations de porte de garage",
+  "fiabilite": "🟢",
+  "impact": "La porte de garage entre dans la commande vocale Apple : les motorisations Somfy doivent être visibles dans Apple Home via Matter ou HomeKit",
+  "url": "https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Éclairage connecté",
+  "acteur": "IKEA",
+  "pays": "Europe",
+  "titre": "Fuite de trois gammes d'éclairage Matter over Thread IKEA (UNDERSEGEL SPEGELBLANKT KLOLANKE) attendues début 2027",
+  "fiabilite": "🟡",
+  "impact": "IKEA pousse Matter à bas prix en GSB et peut tirer les prix des accessoires connectés vers le bas",
+  "url": "https://www.matteralpha.com/news/ikea-matter-lighting-leaks-undersegel-spegelblankt-klolanke"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Caméras de surveillance",
+  "acteur": "Philips Hue",
+  "pays": "Europe",
+  "titre": "App Hue 6.7 (09/12) : caméras et sonnette Hue Secure visibles dans Apple Home",
+  "fiabilite": "🟢",
+  "impact": "Les écosystèmes convergent vers Apple Home pour la vidéo : Somfy doit suivre pour ses caméras",
+  "url": "https://notebookcheck.net/Philips-Hue-gets-update-6-7-0-with-two-major-new-features.1473123.0.html"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Alarmes et sécurité",
+  "acteur": "Verisure",
+  "pays": "France",
+  "titre": "Offre de Noël Verisure : 2 mois d'abonnement offerts et un produit au choix (14/12)",
+  "fiabilite": "🟡",
+  "impact": "Verisure joue la peur des cambriolages des fêtes pour recruter : levier saisonnier à reprendre pour Somfy Protect",
+  "url": "https://www.cnews.fr/shopping-maison/2026-12-14/cambriolages-pendant-les-fetes-verisure-offre-2-mois-dabonnement-1"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Maison connectée et domotique",
+  "acteur": "Samsung SmartThings",
+  "pays": "Europe",
+  "titre": "L'API SmartThings devient payante (4,99 $ par mois) pour les intégrations tierces comme Home Assistant depuis le 15/12",
+  "fiabilite": "🟡",
+  "impact": "Opportunité pour TaHoma de se présenter comme la box ouverte et locale auprès des utilisateurs avancés",
+  "url": "https://matterhome.io/news/smartthings-api-paid-plans-december-cutoff"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Stores et protections solaires",
+  "acteur": "Warema",
+  "pays": "Allemagne",
+  "titre": "Warema annonce sa présence au salon BAU Munich du 11 au 15/01/2027 (façade et automatisation du bâtiment)",
+  "fiabilite": "🟢",
+  "impact": "BAU sera le premier rendez-vous 2027 des concurrents allemands du store et du volet : veille à préparer",
+  "url": "https://newsroom.warema.com/en"
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Volets roulants",
+  "acteur": "Becker-Antriebe",
+  "pays": "Allemagne",
+  "titre": "Becker donne 7 500 € à un service d'oncologie pédiatrique de Giessen (communication RSE de Noël)",
+  "fiabilite": "🟢",
+  "impact": "Impact faible : communication de marque employeur locale",
+  "url": "https://www.becker-antriebe.com/en/company/news/becker-antriebe-spendet-zu-weihnachten-7500-euro-fuer-krebskranke-kinder/"
  }
 ]
