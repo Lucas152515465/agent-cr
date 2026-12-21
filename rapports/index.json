@@ -3,12 +3,20 @@
     "date": "2026-12-21",
     "titre": "Veille marché Somfy – semaine du 21/12/2026",
     "resume": "Semaine calme : Siri pilote les portes de garage, WAGO banalise le store Matter, SmartThings rend son API payante, promo de Noël Verisure.",
-    "fichier": "2026-12-21.html"
+    "fichier": "2026-12-21.html",
+    "sections": [
+      "veille-concurrentielle",
+      "paid-media"
+    ]
   },
   {
     "date": "2026-12-14",
     "titre": "Veille marché Somfy – semaine du 14/12/2026",
     "resume": "Delta Dore supprime 51 postes, Matter 1.5 « fermetures » sans produit certifié, premier relevé de prix : Nice Era 32 % sous Somfy.",
-    "fichier": "2026-12-14.html"
+    "fichier": "2026-12-14.html",
+    "sections": [
+      "veille-concurrentielle",
+      "etude-marketing"
+    ]
   }
 ]

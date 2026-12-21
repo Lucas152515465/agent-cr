@@ -7,7 +7,10 @@
   "titre": "Delta Dore annonce un PSE de 51 postes (Bonnemain, Tinténiac), hors production",
   "fiabilite": "🟢",
   "impact": "Concurrent français fragilisé : opportunité de conquête d'installateurs et de talents",
-  "url": "https://vipress.net/delta-dore-va-supprimer-51-postes-en-france/"
+  "url": "https://vipress.net/delta-dore-va-supprimer-51-postes-en-france/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -17,7 +20,11 @@
   "titre": "Home Assistant 2026.12 prend en charge les fermetures Matter 1.5 (portails, portes de garage, stores) ; aucun produit certifié à ce jour",
   "fiabilite": "🟡",
   "impact": "Fenêtre pour Somfy d'être le premier fabricant certifié Matter 1.5 fermetures",
-  "url": "https://matterhome.io/news/home-assistant-2026-12-matter-outlets-closures"
+  "url": "https://matterhome.io/news/home-assistant-2026-12-matter-outlets-closures",
+  "sections": [
+   "veille-concurrentielle",
+   "etude-marketing"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -27,7 +34,10 @@
   "titre": "Environ 1 400 moteurs filaires Becker (E01, E25) pour 257 logements à Besigheim",
   "fiabilite": "🟢",
   "impact": "Becker gagne du collectif neuf en Allemagne avec du filaire, segment où Somfy doit défendre sa présence",
-  "url": "https://www.becker-antriebe.com/en/company/news/premium-roller-shutter-motors-for-257-apartments/"
+  "url": "https://www.becker-antriebe.com/en/company/news/premium-roller-shutter-motors-for-257-apartments/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -37,7 +47,10 @@
   "titre": "Ajax lance caméras varifocales (23/11), NVR H2D à IA (16/11) et app Ajax TV sur Fire TV (08/12)",
   "fiabilite": "🟢",
   "impact": "Ajax étoffe sa vidéo pro, à intégrer dans le suivi de l'offre sécurité Somfy",
-  "url": "https://ajax.systems/blog/category/releases/"
+  "url": "https://ajax.systems/blog/category/releases/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -47,7 +60,10 @@
   "titre": "Vague de lancements de novembre : sonnettes vidéo Arlo 2K 3e gén., hub SwitchBot Hub 4, Eufy Tracklight Cam S1",
   "fiabilite": "🟡",
   "impact": "Pression prix et IA sur visiophones et hubs grand public",
-  "url": "https://www.t3.com/home-living/smart-home/smart-home-launches-november-2026"
+  "url": "https://www.t3.com/home-living/smart-home/smart-home-launches-november-2026",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -57,7 +73,10 @@
   "titre": "Apple Home Collection (caméras, sonnette, serrure, thermostats) en vente en décembre, au Royaume-Uni seulement en Europe",
   "fiabilite": "🟡",
   "impact": "Nouvel écosystème sans volets : intérêt de la compatibilité HomeKit/Matter de TaHoma",
-  "url": "https://www.galaxus.fr/en/page/apple-launches-home-collection-cameras-door-lock-and-thermostats-44080"
+  "url": "https://www.galaxus.fr/en/page/apple-launches-home-collection-cameras-door-lock-and-thermostats-44080",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -67,7 +86,11 @@
   "titre": "Résultats T3 2026 : 6,47 M clients, consommation faible en France, GuardVision dans 12 marchés",
   "fiabilite": "🟢",
   "impact": "Concurrent sécurité solide malgré un marché français plus faible",
-  "url": "https://www.prnewswire.com/news-releases/verisure-q3-2026-results-302927576.html"
+  "url": "https://www.prnewswire.com/news-releases/verisure-q3-2026-results-302927576.html",
+  "sections": [
+   "veille-concurrentielle",
+   "etude-marketing"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -77,7 +100,10 @@
   "titre": "Noven, motorisation de portail coulissant cachée dans le poteau, sur batterie",
   "fiabilite": "🟡",
   "impact": "Innovation intégrée côté fabricant de portails, qui contourne les moteurs du marché",
-  "url": "https://www.batiweb.com/actualites/nouveaux-produits-du-btp/dirickx-cardin-noven-motorisation-portail-invisible-49468"
+  "url": "https://www.batiweb.com/actualites/nouveaux-produits-du-btp/dirickx-cardin-noven-motorisation-portail-invisible-49468",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -87,7 +113,10 @@
   "titre": "WAGO rejoint Works with Home Assistant avec six modules Matter dont Home Blind Control (Thread et Wi-Fi) pour stores et volets filaires",
   "fiabilite": "🟢",
   "impact": "Des modules Matter génériques banalisent le pilotage des moteurs filaires : la valeur Somfy doit venir du moteur radio et des services",
-  "url": "https://www.home-assistant.io/blog/2026/12/10/wago-joins-works-with-home-assistant/"
+  "url": "https://www.home-assistant.io/blog/2026/12/10/wago-joins-works-with-home-assistant/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -97,7 +126,10 @@
   "titre": "HomeView 27.3 (10/12) : Siri peut désormais commander serrures et motorisations de porte de garage",
   "fiabilite": "🟢",
   "impact": "La porte de garage entre dans la commande vocale Apple : les motorisations Somfy doivent être visibles dans Apple Home via Matter ou HomeKit",
-  "url": "https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/"
+  "url": "https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -107,7 +139,10 @@
   "titre": "Fuite de trois gammes d'éclairage Matter over Thread IKEA (UNDERSEGEL SPEGELBLANKT KLOLANKE) attendues début 2027",
   "fiabilite": "🟡",
   "impact": "IKEA pousse Matter à bas prix en GSB et peut tirer les prix des accessoires connectés vers le bas",
-  "url": "https://www.matteralpha.com/news/ikea-matter-lighting-leaks-undersegel-spegelblankt-klolanke"
+  "url": "https://www.matteralpha.com/news/ikea-matter-lighting-leaks-undersegel-spegelblankt-klolanke",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -117,7 +152,10 @@
   "titre": "App Hue 6.7 (09/12) : caméras et sonnette Hue Secure visibles dans Apple Home",
   "fiabilite": "🟢",
   "impact": "Les écosystèmes convergent vers Apple Home pour la vidéo : Somfy doit suivre pour ses caméras",
-  "url": "https://notebookcheck.net/Philips-Hue-gets-update-6-7-0-with-two-major-new-features.1473123.0.html"
+  "url": "https://notebookcheck.net/Philips-Hue-gets-update-6-7-0-with-two-major-new-features.1473123.0.html",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -127,7 +165,11 @@
   "titre": "Offre de Noël Verisure : 2 mois d'abonnement offerts et un produit au choix (14/12)",
   "fiabilite": "🟡",
   "impact": "Verisure joue la peur des cambriolages des fêtes pour recruter : levier saisonnier à reprendre pour Somfy Protect",
-  "url": "https://www.cnews.fr/shopping-maison/2026-12-14/cambriolages-pendant-les-fetes-verisure-offre-2-mois-dabonnement-1"
+  "url": "https://www.cnews.fr/shopping-maison/2026-12-14/cambriolages-pendant-les-fetes-verisure-offre-2-mois-dabonnement-1",
+  "sections": [
+   "veille-concurrentielle",
+   "paid-media"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -137,7 +179,10 @@
   "titre": "L'API SmartThings devient payante (4,99 $ par mois) pour les intégrations tierces comme Home Assistant depuis le 15/12",
   "fiabilite": "🟡",
   "impact": "Opportunité pour TaHoma de se présenter comme la box ouverte et locale auprès des utilisateurs avancés",
-  "url": "https://matterhome.io/news/smartthings-api-paid-plans-december-cutoff"
+  "url": "https://matterhome.io/news/smartthings-api-paid-plans-december-cutoff",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -147,7 +192,10 @@
   "titre": "Warema annonce sa présence au salon BAU Munich du 11 au 15/01/2027 (façade et automatisation du bâtiment)",
   "fiabilite": "🟢",
   "impact": "BAU sera le premier rendez-vous 2027 des concurrents allemands du store et du volet : veille à préparer",
-  "url": "https://newsroom.warema.com/en"
+  "url": "https://newsroom.warema.com/en",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  },
  {
   "date": "2026-12-21",
@@ -157,6 +205,9 @@
   "titre": "Becker donne 7 500 € à un service d'oncologie pédiatrique de Giessen (communication RSE de Noël)",
   "fiabilite": "🟢",
   "impact": "Impact faible : communication de marque employeur locale",
-  "url": "https://www.becker-antriebe.com/en/company/news/becker-antriebe-spendet-zu-weihnachten-7500-euro-fuer-krebskranke-kinder/"
+  "url": "https://www.becker-antriebe.com/en/company/news/becker-antriebe-spendet-zu-weihnachten-7500-euro-fuer-krebskranke-kinder/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  }
 ]

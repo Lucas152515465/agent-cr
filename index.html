@@ -3,47 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Veille Somfy – motorisation et maison connectée</title>
+<title>Veille Somfy – marketing et concurrence</title>
 <link rel="stylesheet" href="assets/rapport.css">
 </head>
 <body data-filtre="non">
 <div class="wrap">
 <header class="entete">
   <div class="marque"><b>Veille Somfy</b><span id="maj"></span></div>
-  <h1>Ce qui bouge chez les concurrents</h1>
-  <p class="meta">Volets, stores, portails, garages, sécurité et domotique en Europe. Mis à jour chaque lundi.</p>
+  <h1>Veille marketing et concurrence</h1>
+  <p class="meta">Volets, stores, portails, garages, sécurité et domotique en Europe. Six domaines suivis, mis à jour chaque lundi.</p>
+  <nav class="sections" id="sections" role="tablist" aria-label="Sections"></nav>
 </header>
 
-<section data-onglet="À retenir">
+<div class="intro-section">
+  <h2 id="titre-section"></h2>
+  <p class="meta" id="desc-section"></p>
+</div>
+<nav class="tabs" id="onglets" role="tablist" aria-label="Contenu de la section"></nav>
+
+<section data-onglet="À retenir" id="p-a-retenir" role="tabpanel">
   <div class="alaune" id="alaune"></div>
-  <p class="legende-fiab"><span class="fb ok">Confirmé</span> source officielle ou presse pro <span class="fb moyen">Probable</span> une seule source <span class="fb bas">À vérifier</span> non confirmé</p>
-  <div class="filtre" id="cats"></div>
-  <ol class="liste" id="infos"><li class="vide">Chargement…</li></ol>
-  <p class="small" style="margin-top:16px">Un sujet vous intéresse ? « Creuser ce sujet » : l’agent fait des recherches et vous envoie un dossier par email.</p>
+  <div id="bloc-infos">
+    <p class="legende-fiab"><span class="fb ok">Confirmé</span> source officielle ou presse pro <span class="fb moyen">Probable</span> une seule source <span class="fb bas">À vérifier</span> non confirmé</p>
+    <div class="filtre" id="cats"></div>
+    <ol class="liste" id="infos"><li class="vide">Chargement…</li></ol>
+    <p class="small" style="margin-top:16px">Un sujet vous intéresse ? « Creuser ce sujet » : l’agent fait des recherches et vous envoie un dossier par email.</p>
+  </div>
+  <div id="bloc-suivi" class="suivi" hidden>
+    <p class="note">Pas encore d’info dans cette section. Le rapport du lundi la remplira avec :</p>
+    <ul id="suivi"></ul>
+  </div>
 </section>
 
-<section data-onglet="Concurrents">
-  <p class="muted">Les 10 concurrents suivis en priorité. Cliquez sur un nom pour voir tout son historique.</p>
+<section data-onglet="Concurrents" id="p-concurrents" role="tabpanel">
+  <p class="muted" id="intro-conc"></p>
   <ul class="concurrents" id="concurrents"></ul>
   <h3>Autres acteurs cités</h3>
   <p id="autres" class="muted"></p>
 </section>
 
-<section data-onglet="Prix">
-  <h2 style="margin-top:0">Prix publics des moteurs</h2>
-  <div id="graphique"><p class="muted">Chargement…</p></div>
-  <h3>Dernier relevé</h3>
-  <div id="tableau"></div>
+<section data-onglet="Prix" id="p-prix" role="tabpanel">
+  <h2 style="margin-top:0" id="titre-prix">Prix</h2>
+  <div id="graphique"></div>
+  <div id="bloc-tableau"><h3>Dernier relevé</h3><div id="tableau"></div></div>
 </section>
 
-<section data-onglet="Rapports">
-  <p class="muted">Tous les rapports hebdomadaires, du plus récent au plus ancien.</p>
-  <ol class="liste" id="rapports"><li class="vide">Chargement…</li></ol>
+<section data-onglet="Rapports" id="p-rapports" role="tabpanel">
+  <p class="muted" id="intro-rap"></p>
+  <ol class="liste" id="rapports"></ol>
 </section>
 
-<section data-onglet="Rechercher" class="recherche">
-  <label for="q" class="small">Chercher dans tous les rapports</label>
+<section data-onglet="Rechercher" id="p-rechercher" role="tabpanel" class="recherche">
+  <label for="q" class="small" id="label-q">Chercher</label>
   <input id="q" type="search" placeholder="Nice, Matter, portail, prix…" autocomplete="off">
+  <label class="small partout"><input type="checkbox" id="partout"> Chercher dans toutes les sections</label>
   <p class="small" id="info"></p>
   <ol class="liste" id="resultats"></ol>
 </section>
@@ -54,43 +67,104 @@
   const [rapports, signaux, prix] = await Promise.all([charger('rapports/index.json'), charger('data/signaux.json'), charger('data/prix.json')]);
   rapports.sort((a, b) => b.date.localeCompare(a.date));
   signaux.sort((a, b) => b.date.localeCompare(a.date));
-  const dernier = rapports[0];
+  if (rapports[0]) document.getElementById('maj').textContent = 'Dernier rapport : ' + dateFr(rapports[0].date);
 
-  if (dernier) {
-    document.getElementById('maj').textContent = 'Dernier rapport : ' + dateFr(dernier.date);
-    document.getElementById('alaune').innerHTML = `<span class="sur">Cette semaine</span><h2>${esc(dernier.titre.replace(/^Veille marché Somfy – /, '').replace(/^./, c => c.toUpperCase()))}</h2><p>${esc(dernier.resume)}</p><a href="rapports/${encodeURIComponent(dernier.fichier)}">Lire le rapport complet</a>`;
-  } else document.getElementById('alaune').remove();
+  const ONGLETS = [['a-retenir', 'À retenir'], ['concurrents', 'Concurrents'], ['prix', 'Prix'], ['rapports', 'Rapports'], ['rechercher', 'Rechercher']];
+  const $ = id => document.getElementById(id);
+  let sec = SECTIONS.find(s => s.id === SECTION_DEFAUT), onglet = 'a-retenir';
 
-  // Infos récentes + filtre par catégorie
-  const infos = document.getElementById('infos');
-  infos.innerHTML = signaux.length ? signaux.slice(0, 40).map(carteSignal).join('') : '<li class="vide">Aucune info pour l’instant.</li>';
-  const cats = [...new Set(signaux.map(s => s.categorie))].sort();
-  const zone = document.getElementById('cats');
-  if (cats.length > 1) {
+  // Barre des 6 sections, avec le nombre d'infos de chacune
+  const navS = $('sections');
+  const btnS = SECTIONS.map(s => {
+    const n = signaux.filter(x => dansSection(x, s.id)).length;
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.s = s.id;
+    b.innerHTML = `<span class="nom">${esc(s.nom)}</span><span class="n">${n ? n + ' info' + (n > 1 ? 's' : '') : 'À venir'}</span>`;
+    b.addEventListener('click', () => aller(s.id, onglet));
+    navS.append(b); return b;
+  });
+
+  // Sous-onglets communs à toutes les sections
+  const navO = $('onglets');
+  const btnO = ONGLETS.map(([id, nom]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'p-' + id); b.textContent = nom;
+    b.addEventListener('click', () => aller(sec.id, id));
+    navO.append(b); return b;
+  });
+  [[navS, btnS], [navO, btnO]].forEach(([nav, bs]) => nav.addEventListener('keydown', e => {
+    const i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const j = e.key === 'ArrowRight' ? (i + 1) % bs.length : e.key === 'ArrowLeft' ? (i - 1 + bs.length) % bs.length : -1;
+    if (j >= 0) { bs[j].focus(); bs[j].click(); }
+  }));
+
+  function aller(s, o, maj = true) {
+    const changeSection = s !== sec.id || !$('titre-section').textContent;
+    sec = SECTIONS.find(x => x.id === s) || sec; onglet = ONGLETS.some(([id]) => id === o) ? o : 'a-retenir';
+    btnS.forEach(b => { const on = b.dataset.s === sec.id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    btnO.forEach((b, i) => { const on = ONGLETS[i][0] === onglet; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    ONGLETS.forEach(([id]) => $('p-' + id).hidden = id !== onglet);
+    if (changeSection) remplir();
+    if (maj) history.replaceState(null, '', '#' + sec.id + '/' + onglet);
+    if (onglet === 'rechercher') $('q').focus();
+  }
+
+  function remplir() {
+    const S = sec.id;
+    const sig = signaux.filter(x => dansSection(x, S));
+    const rap = rapports.filter(x => dansSection(x, S));
+    const px = prix.filter(x => dansSection(x, S));
+    $('titre-section').textContent = sec.nom;
+    $('desc-section').textContent = sec.desc;
+    document.title = sec.nom + ' – Veille Somfy';
+
+    // À retenir
+    const r0 = rap[0];
+    $('alaune').hidden = !r0;
+    if (r0) $('alaune').innerHTML = `<span class="sur">Dernier rapport</span><h2>${esc(r0.titre.replace(/^Veille marché Somfy – /, '').replace(/^./, c => c.toUpperCase()))}</h2><p>${esc(r0.resume)}</p><a href="rapports/${encodeURIComponent(r0.fichier)}">Lire le rapport complet</a>`;
+    $('bloc-infos').hidden = !sig.length; $('bloc-suivi').hidden = !!sig.length;
+    $('suivi').innerHTML = sec.suivi.map(t => `<li>${esc(t)}</li>`).join('');
+    const infos = $('infos');
+    infos.innerHTML = sig.slice(0, 40).map(carteSignal).join('');
+    const cats = [...new Set(sig.map(s => s.categorie))].sort();
+    const zone = $('cats');
+    zone.hidden = cats.length < 2;
     zone.innerHTML = ['Tout', ...cats].map((c, i) => `<button type="button" data-c="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
-    zone.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      zone.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      infos.querySelectorAll('li.info').forEach(li => li.classList.toggle('cache-cat', b.dataset.c !== 'Tout' && li.dataset.cat !== b.dataset.c));
-    });
-  } else zone.remove();
 
-  document.getElementById('graphique').innerHTML = graphiquePrix(prix);
-  document.getElementById('tableau').innerHTML = tableauPrix(prix);
+    // Concurrents : les 10 prioritaires, avec leurs infos dans cette section
+    $('intro-conc').textContent = `Les 10 concurrents suivis en priorité, vus sous l’angle « ${sec.nom} ». Cliquez sur un nom pour voir son historique.`;
+    $('concurrents').innerHTML = CONCURRENTS.map(c => {
+      const s = signauxDe(c, sig), n = s.length;
+      return `<li><a href="concurrent.html?c=${c.id}&s=${S}"><span class="nom">${esc(c.nom)}</span><span class="f">${esc(c.focus)}</span><span class="n ${n ? 'oui' : ''}">${n ? n + ' info' + (n > 1 ? 's' : '') : 'Rien de neuf'}</span>${n ? `<span class="der">${esc(s[0].titre)}</span>` : ''}</a></li>`;
+    }).join('');
+    const prio = s => CONCURRENTS.some(c => signauxDe(c, [s]).length);
+    const autres = [...new Set(sig.filter(s => !prio(s)).map(s => s.acteur))].sort();
+    $('autres').textContent = autres.join(' · ') || 'Aucun pour l’instant.';
 
-  document.getElementById('concurrents').innerHTML = CONCURRENTS.map(c => {
-    const s = signauxDe(c, signaux), n = s.length;
-    return `<li><a href="concurrent.html?c=${c.id}"><span class="nom">${esc(c.nom)}</span><span class="f">${esc(c.focus)}</span><span class="n ${n ? 'oui' : ''}">${n ? n + ' info' + (n > 1 ? 's' : '') : 'Rien de neuf'}</span>${n ? `<span class="der">${esc(s[0].titre)}</span>` : ''}</a></li>`;
-  }).join('');
-  const prioritaires = s => CONCURRENTS.some(c => signauxDe(c, [s]).length);
-  const autres = [...new Set(signaux.filter(s => !prioritaires(s)).map(s => s.acteur))].sort();
-  document.getElementById('autres').textContent = autres.join(' · ') || 'Aucun pour l’instant.';
+    // Prix
+    $('titre-prix').textContent = sec.prix;
+    $('graphique').innerHTML = px.length ? graphiquePrix(px) : `<p class="note">Pas encore de relevé pour cette section. Le rapport du lundi ajoutera : ${esc(sec.prix.toLowerCase())}.</p>`;
+    $('bloc-tableau').hidden = !px.length;
+    $('tableau').innerHTML = px.length ? tableauPrix(px, S === SECTION_DEFAUT ? 'Distributeur' : 'Source') : '';
 
-  document.getElementById('rapports').innerHTML = rapports.length ? rapports.map(r =>
-    `<li class="rapport"><a href="rapports/${encodeURIComponent(r.fichier)}"><span><span class="t">${esc(r.titre)}</span><span class="sous">${esc(r.resume)}</span></span><span class="d">${esc(dateFr(r.date))}</span></a></li>`).join('')
-    : '<li class="vide">Aucun rapport pour l’instant.</li>';
+    // Rapports
+    $('intro-rap').textContent = rap.length ? `Les rapports hebdomadaires qui traitent de « ${sec.nom} », du plus récent au plus ancien.` : '';
+    $('rapports').innerHTML = rap.length ? rap.map(r =>
+      `<li class="rapport"><a href="rapports/${encodeURIComponent(r.fichier)}"><span><span class="t">${esc(r.titre)}</span><span class="sous">${esc(r.resume)}</span></span><span class="d">${esc(dateFr(r.date))}</span></a></li>`).join('')
+      : '<li class="vide">Aucun rapport pour cette section pour l’instant. Le prochain rapport du lundi en contiendra une partie.</li>';
 
-  // Recherche : signaux de l'historique + texte intégral des rapports (chargé à la première recherche)
+    // Recherche
+    $('label-q').textContent = `Chercher dans « ${sec.nom} »`;
+    chercher();
+  }
+
+  $('cats').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('cats').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('infos').querySelectorAll('li.info').forEach(li => li.classList.toggle('cache-cat', b.dataset.c !== 'Tout' && li.dataset.cat !== b.dataset.c));
+  });
+
+  // Recherche : infos de l'historique + texte intégral des rapports (chargé à la première recherche)
   let textes = null;
   const chargerTextes = async () => textes ??= await Promise.all(rapports.map(async r => {
     try {
@@ -103,24 +177,34 @@
   const surligner = (t, mots) => mots.reduce((h, m) => h.replace(new RegExp('(' + m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'), esc(t));
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   let minuteur;
-  const q = document.getElementById('q');
-  q.addEventListener('input', () => { clearTimeout(minuteur); minuteur = setTimeout(chercher, 200); });
+  $('q').addEventListener('input', () => { clearTimeout(minuteur); minuteur = setTimeout(chercher, 200); });
+  $('partout').addEventListener('change', chercher);
   async function chercher() {
-    const mots = q.value.trim().split(/\s+/).filter(m => m.length > 1);
-    const res = document.getElementById('resultats'), info = document.getElementById('info');
+    const mots = $('q').value.trim().split(/\s+/).filter(m => m.length > 1);
+    const res = $('resultats'), info = $('info');
     if (!mots.length) { res.innerHTML = ''; info.textContent = ''; return; }
     const ok = t => mots.every(m => norm(t).includes(norm(m)));
+    const garde = x => $('partout').checked || dansSection(x, sec.id);
+    const trouves = signaux.filter(garde).filter(s => ok([s.titre, s.acteur, s.categorie, s.impact].join(' ')))
+      .map(s => `<li><a href="${esc(s.url)}">${surligner(s.titre, mots)}</a><p class="extrait">${esc(s.acteur)} · ${esc(dateFr(s.date))}</p></li>`);
     await chargerTextes();
-    const trouves = [];
-    textes.forEach(({ r, blocs }) => blocs.filter(ok).forEach(b => trouves.push({ r, b })));
+    textes.filter(({ r }) => garde(r)).forEach(({ r, blocs }) => blocs.filter(ok).forEach(b => trouves.push(
+      `<li><a href="rapports/${encodeURIComponent(r.fichier)}">${esc(r.titre)}</a><p class="extrait">${surligner(b.length > 400 ? b.slice(0, 400) + '…' : b, mots)}</p></li>`)));
     info.textContent = `${trouves.length} résultat${trouves.length > 1 ? 's' : ''}`;
-    res.innerHTML = trouves.slice(0, 60).map(({ r, b }) =>
-      `<li><a href="rapports/${encodeURIComponent(r.fichier)}">${esc(r.titre)}</a><p class="extrait">${surligner(b.length > 400 ? b.slice(0, 400) + '…' : b, mots)}</p></li>`).join('');
+    res.innerHTML = trouves.slice(0, 60).join('');
   }
-  if (location.hash === '#onglet-rechercher') q.focus();
+
+  // Adresse : #section/onglet (les anciens liens #onglet-prix restent valides)
+  function lireAdresse() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith('onglet-')) return [sec.id, h.slice(7)];
+    const [s, o] = h.split('/');
+    return [SECTIONS.some(x => x.id === s) ? s : sec.id, o || 'a-retenir'];
+  }
+  addEventListener('hashchange', () => aller(...lireAdresse(), false));
+  aller(...lireAdresse(), false);
 })();
 </script>
-<script src="assets/onglets.js"></script>
 <script src="assets/jaime.js"></script>
 </body>
 </html>

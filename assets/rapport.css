@@ -42,6 +42,29 @@ img { max-width:100%; height:auto; border:1px solid var(--filet); background:var
 section[data-onglet] { padding-top:24px; }
 section[data-onglet][hidden] { display:none; }
 
+/* Accueil : les 6 sections (grille) puis les sous-onglets */
+.sections { display:grid; grid-template-columns:repeat(3, 1fr); gap:0; margin:22px -24px 0; border-top:1px solid var(--filet); }
+.sections button { text-align:left; padding:14px 24px 12px; border:0; border-bottom:3px solid transparent; border-right:1px solid var(--filet); background:none; cursor:pointer; color:var(--encre); font:inherit; }
+.sections button:nth-child(3n) { border-right:0; }
+.sections button:nth-child(-n+3) { border-bottom-color:var(--filet); border-bottom-width:1px; }
+.sections button .nom { display:block; font:700 var(--fs-3)/1.25 var(--sans); }
+.sections button .n { display:block; font-size:var(--fs-1); color:var(--gris); margin-top:3px; }
+.sections button:hover { background:var(--blanc); }
+.sections button[aria-selected="true"] { background:var(--encre); color:var(--blanc); }
+.sections button[aria-selected="true"] .n { color:#d8d3ca; }
+.intro-section h2 { margin:0 0 4px; }
+.intro-section .meta { margin:0; }
+.partout { display:flex; align-items:center; gap:8px; margin:0 0 6px; }
+.recherche .partout input { width:auto; margin:0; padding:0; }
+.suivi ul { margin-top:12px; }
+@media (max-width:620px) {
+  .sections { grid-template-columns:repeat(2, 1fr); }
+  .sections button { padding:12px 16px 10px; }
+  .sections button:nth-child(3n) { border-right:1px solid var(--filet); }
+  .sections button:nth-child(2n) { border-right:0; }
+  .sections button:nth-child(-n+4) { border-bottom:1px solid var(--filet); }
+}
+
 /* Fiabilité : pastille + mot */
 .fb { display:inline-flex; align-items:center; gap:5px; font:600 var(--fs-1)/1 var(--sans); white-space:nowrap; vertical-align:2px; }
 .fb::before { content:''; width:8px; height:8px; border-radius:50%; background:currentColor; }
@@ -124,4 +147,4 @@ mark { background:#f3dfa2; padding:0 1px; }
 .carte > .jaime, section > ul > li > .jaime { display:table; }
 
 @media (max-width:620px) { :root { --fs-6:30px; --fs-5:24px; --fs-4:19px; } .tabs { gap:20px; } }
-@media print { .tabs, .filtre, .back, .jaime { display:none !important; } section[data-onglet][hidden] { display:block; } }
+@media print { .sections, .tabs, .filtre, .back, .jaime { display:none !important; } section[data-onglet][hidden] { display:block; } }

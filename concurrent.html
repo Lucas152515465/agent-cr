@@ -9,10 +9,11 @@
 <body>
 <div class="wrap">
 <header class="entete">
-  <div class="marque"><b>Veille Somfy</b><a class="back" href="index.html#onglet-concurrents">← Tous les concurrents</a></div>
+  <div class="marque"><b>Veille Somfy</b><a class="back" id="retour" href="index.html#veille-concurrentielle/concurrents">← Tous les concurrents</a></div>
   <h1 id="nom">Concurrent</h1>
   <p class="meta" id="focus"></p>
 </header>
+<div class="filtre" id="secs"></div>
 <h2 style="margin-top:0">Historique des infos</h2>
 <ol class="liste liste-signaux" id="signaux"><li class="vide">Chargement…</li></ol>
 <h2>Prix relevés</h2>
@@ -28,8 +29,22 @@
   document.getElementById('nom').textContent = c.nom;
   document.getElementById('focus').textContent = c.focus;
   const [signaux, prix] = await Promise.all([charger('data/signaux.json'), charger('data/prix.json')]);
-  const s = signauxDe(c, signaux).sort((a, b) => b.date.localeCompare(a.date));
-  document.getElementById('signaux').innerHTML = s.length ? s.map(carteSignal).join('') : '<li class="vide">Aucune info pour l’instant. Les prochains rapports la compléteront.</li>';
+  const tous = signauxDe(c, signaux).sort((a, b) => b.date.localeCompare(a.date));
+  // Filtre par section (?s=paid-media…), « Toutes » par défaut
+  const zone = document.getElementById('secs');
+  const afficher = sid => {
+    const s = sid ? tous.filter(x => dansSection(x, sid)) : tous;
+    zone.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === (sid || '')));
+    document.getElementById('signaux').innerHTML = s.length ? s.map(carteSignal).join('') : '<li class="vide">Aucune info pour l’instant dans cette section. Les prochains rapports la compléteront.</li>';
+    document.getElementById('retour').href = 'index.html#' + (sid || SECTION_DEFAUT) + '/concurrents';
+  };
+  zone.innerHTML = [{ id: '', nom: 'Toutes les sections' }, ...SECTIONS].map(x => {
+    const n = x.id ? tous.filter(y => dansSection(y, x.id)).length : tous.length;
+    return `<button type="button" data-s="${x.id}">${esc(x.nom)} (${n})</button>`;
+  }).join('');
+  zone.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; afficher(b.dataset.s); history.replaceState(null, '', '?c=' + id + (b.dataset.s ? '&s=' + b.dataset.s : '')); });
+  const sp = new URLSearchParams(location.search).get('s');
+  afficher(SECTIONS.some(x => x.id === sp) ? sp : '');
   const p = prix.filter(x => cite(x.marque, c.alias) || cite(x.produit, c.alias));
   document.getElementById('prix').innerHTML = p.length ? graphiquePrix(p) + tableauPrix(p) : '<p class="muted">Aucun prix relevé pour ce concurrent.</p>';
 })();

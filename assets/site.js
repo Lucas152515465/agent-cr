@@ -12,6 +12,38 @@ const CONCURRENTS = [
   { id: 'dooya', nom: 'Dooya', alias: ['dooya'], focus: 'Moteurs bas prix, GSB' },
 ];
 
+// Les 6 sections du site. Chaque info, prix ou rapport porte un champ « sections » (liste d'id) ;
+// sans ce champ, il est rangé dans la Veille concurrentielle.
+const SECTIONS = [
+  { id: 'etude-marketing', nom: 'Étude marketing', court: 'Étude',
+    desc: 'Taille et tendances du marché, comportements d’achat, études et chiffres du secteur en Europe.',
+    suivi: ['Études de marché et chiffres sectoriels (volets, fermetures, maison connectée)', 'Tendances de consommation et attentes des clients', 'Normes, labels et réglementation qui changent la demande (Matter, RE2020, aides à la rénovation)'],
+    prix: 'Prix de marché et positionnement' },
+  { id: 'veille-concurrentielle', nom: 'Veille concurrentielle', court: 'Concurrence',
+    desc: 'Lancements, résultats, partenariats, brevets et appels d’offres des concurrents.',
+    suivi: ['Lancements de produits et partenariats', 'Résultats financiers, rachats, restructurations', 'Brevets et appels d’offres'],
+    prix: 'Prix publics des moteurs' },
+  { id: 'paid-media', nom: 'Paid Media', court: 'Paid Media',
+    desc: 'Publicités des concurrents (Google Ads, Meta, TikTok, YouTube, TV, affichage), promotions et coûts médias.',
+    suivi: ['Annonces et campagnes actives des concurrents (bibliothèques publicitaires Meta et Google)', 'Promotions et temps forts commerciaux', 'Coûts médias de référence (CPC, CPM) du secteur'],
+    prix: 'Coûts publicitaires (CPC, CPM)' },
+  { id: 'marketing-automation', nom: 'Marketing automation', court: 'Automation',
+    desc: 'Emails, CRM, parcours clients, programmes installateurs et outils d’automatisation.',
+    suivi: ['Newsletters et parcours emails des concurrents', 'Programmes de fidélité installateurs et particuliers', 'Nouveautés des outils CRM et d’automatisation'],
+    prix: 'Prix des outils d’automatisation' },
+  { id: 'tracking', nom: 'Tracking et performances', court: 'Tracking',
+    desc: 'Mesure d’audience, analytics, consentement, cookies et indicateurs de performance.',
+    suivi: ['Évolutions de Google Analytics, GTM et des outils de mesure', 'Consentement, cookies et règles CNIL ou RGPD', 'Indicateurs de trafic et d’audience des sites concurrents'],
+    prix: 'Prix des outils de mesure' },
+  { id: 'seo-geo', nom: 'SEO et GEO', court: 'SEO / GEO',
+    desc: 'Référencement sur Google et visibilité dans les réponses des IA (ChatGPT, Perplexity, AI Overviews).',
+    suivi: ['Positions Google des concurrents sur les requêtes clés (moteur volet roulant, motorisation portail…)', 'Présence des marques dans les réponses des IA', 'Mises à jour de Google et bonnes pratiques GEO'],
+    prix: 'Prix des outils SEO et GEO' },
+];
+const SECTION_DEFAUT = 'veille-concurrentielle';
+const sectionsDe = x => (Array.isArray(x.sections) && x.sections.length) ? x.sections : [SECTION_DEFAUT];
+const dansSection = (x, id) => sectionsDe(x).includes(id);
+
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const dateFr = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const charger = url => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
@@ -41,7 +73,8 @@ function graphiquePrix(prix) {
   const produits = [...new Set(prix.map(p => p.produit))];
   const moyenne = (prod, m) => { const v = prix.filter(p => p.produit === prod && p.date.startsWith(m)).map(p => p.prix); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const couleurs = ['#b4472b', '#1f5fa8', '#2f7d4f', '#8a4fb0', '#b08a1f', '#3c8c99', '#a0405a', '#5f6b7a', '#d97706', '#0f766e'];
-  const eur = v => v.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €';
+  const petit = Math.max(...prix.map(p => p.prix)) < 20;
+  const eur = v => v.toLocaleString('fr-FR', { maximumFractionDigits: petit ? 2 : 0 }) + ' €';
   const court = s => s.replace(/\s*\(.*?\)\s*/g, ' ').trim();
   const W = 760, g = 260;
   if (mois.length === 1) {
@@ -72,11 +105,11 @@ function graphiquePrix(prix) {
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du prix moyen par produit" font-family="Source Sans 3, Segoe UI, Arial, sans-serif">${grille}${axeX}${lignes}</svg><div class="legende">${legende}</div>`;
 }
 
-function tableauPrix(prix) {
+function tableauPrix(prix, colSource = 'Distributeur') {
   if (!prix.length) return '';
   const dernier = [...new Set(prix.map(p => p.date))].sort().pop().slice(0, 7);
   const rows = prix.filter(p => p.date.startsWith(dernier));
-  return `<div class="table"><table><tr><th>Produit</th><th>Marque</th><th>Distributeur</th><th>Prix TTC</th></tr>` +
+  return `<div class="table"><table><tr><th>Produit</th><th>Marque</th><th>${esc(colSource)}</th><th>Prix TTC</th></tr>` +
     rows.map(p => `<tr><td>${esc(p.produit)}</td><td>${esc(p.marque)}</td><td><a href="${esc(p.url)}">${esc(p.distributeur)}</a></td><td>${p.prix.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} €</td></tr>`).join('') +
     `</table></div><p class="small">Dernier relevé : ${esc(dernier)}. Prix publics relevés sur les pages produit.</p>`;
 }
