@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concurrent – Veille marché</title>
-<link rel="stylesheet" href="assets/rapport.css">
+<link rel="stylesheet" href="assets/rapport.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -19,7 +19,7 @@
 <h2>Prix relevés</h2>
 <div id="prix"></div>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (async () => {
   const id = new URLSearchParams(location.search).get('c');
@@ -49,6 +49,6 @@
   document.getElementById('prix').innerHTML = p.length ? graphiquePrix(p) + tableauPrix(p) : '<p class="muted">Aucun prix relevé pour ce concurrent.</p>';
 })();
 </script>
-<script src="assets/jaime.js"></script>
+<script src="assets/jaime.js?v=2"></script>
 </body>
 </html>

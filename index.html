@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veille Somfy – marketing et concurrence</title>
-<link rel="stylesheet" href="assets/rapport.css">
+<link rel="stylesheet" href="assets/rapport.css?v=2">
 </head>
 <body data-filtre="non">
 <div class="wrap">
@@ -61,7 +61,7 @@
   <ol class="liste" id="resultats"></ol>
 </section>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (async () => {
   const [rapports, signaux, prix] = await Promise.all([charger('rapports/index.json'), charger('data/signaux.json'), charger('data/prix.json')]);
@@ -205,6 +205,6 @@
   aller(...lireAdresse(), false);
 })();
 </script>
-<script src="assets/jaime.js"></script>
+<script src="assets/jaime.js?v=2"></script>
 </body>
 </html>
