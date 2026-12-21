@@ -209,5 +209,98 @@
   "sections": [
    "veille-concurrentielle"
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Volets roulants",
+  "acteur": "Anah / État",
+  "pays": "France",
+  "titre": "MaPrimeRénov' 2027 : fin des aides par geste (guichet fermé le 09/12) et budget ramené de 3,2 à 2,1 Md€, centré sur les rénovations d'ampleur",
+  "fiabilite": "🟢",
+  "impact": "Le remplacement isolé de volets perd son aide : pousser la motorisation dans les rénovations globales et les dossiers CEE",
+  "url": "https://www.mysweetimmo.com/2026/12/10/maprimerenov-2027-fin-aides-petits-travaux/",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Maison connectée et domotique",
+  "acteur": "Netatmo",
+  "pays": "Europe",
+  "titre": "Netatmo (Legrand) fait -20 % pour Noël avec le code GIFT20 sur sa boutique en ligne",
+  "fiabilite": "🟡",
+  "impact": "La concurrence connectée joue la remise directe en fin d'année, à comparer avec les opérations TaHoma",
+  "url": "https://www.netatmo.com/da-dk/blog/netatmo-legrand-group",
+  "sections": [
+   "paid-media",
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Toutes catégories",
+  "acteur": "Google",
+  "pays": "Europe",
+  "titre": "Google Ads : 4 évolutions d'AI Max (filtres, suffixe d'URL finale recommandé, rapports reliés aux pages, consignes de texte plus rapides)",
+  "fiabilite": "🟢",
+  "impact": "Vérifier le paramétrage du suivi des campagnes Search avant la saison volets du printemps",
+  "url": "https://seroundtable.com/google-ads-rolls-out-four-ai-max-updates-42773.html",
+  "sections": [
+   "paid-media"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Toutes catégories",
+  "acteur": "HubSpot",
+  "pays": "Europe",
+  "titre": "HubSpot : nouvel éditeur d'emails, désabonnement par type d'abonnement, workflows planifiés et Breeze Research (mises à jour publiées le 01/12)",
+  "fiabilite": "🟢",
+  "impact": "Le désabonnement par type aide à garder les installateurs sur les emails techniques",
+  "url": "https://community.hubspot.com/t/166292",
+  "sections": [
+   "marketing-automation"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Toutes catégories",
+  "acteur": "Google",
+  "pays": "Europe",
+  "titre": "GA4 : rapport Generative AI pages (10/12) qui mesure le trafic venu des réponses IA de Google, et dédoublonnage des conversions multi-sources (11/12)",
+  "fiabilite": "🟢",
+  "impact": "Premier moyen officiel de mesurer ce que les AI Overviews apportent au site Somfy",
+  "url": "https://support.google.com/analytics/answer/9164320?hl=en",
+  "sections": [
+   "tracking",
+   "seo-geo"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Toutes catégories",
+  "acteur": "CNIL",
+  "pays": "France",
+  "titre": "CNIL : 38 sanctions simplifiées depuis juin 2026 (302 800 €), dont une douzaine pour les cookies et 6 pour la prospection (bilan du 17/11)",
+  "fiabilite": "🟢",
+  "impact": "Contrôler le bandeau cookies et les tags déposés avant consentement sur les sites Somfy",
+  "url": "https://cnil.fr/fr/node/169161",
+  "sections": [
+   "tracking"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "categorie": "Toutes catégories",
+  "acteur": "Google",
+  "pays": "Europe",
+  "titre": "Google December 2026 core update déployée du 02/12 au 18/12 (16 jours)",
+  "fiabilite": "🟢",
+  "impact": "Comparer les positions sur moteur volet roulant, motorisation portail et porte de garage motorisée avec Nice, Came et les distributeurs",
+  "url": "https://www.seroundtable.com/google-december-2026-core-update-done-42784.html",
+  "sections": [
+   "seo-geo"
+  ]
  }
 ]

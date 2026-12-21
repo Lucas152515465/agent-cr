@@ -2,11 +2,15 @@
   {
     "date": "2026-12-21",
     "titre": "Veille marché Somfy – semaine du 21/12/2026",
-    "resume": "Semaine calme : Siri pilote les portes de garage, WAGO banalise le store Matter, SmartThings rend son API payante, promo de Noël Verisure.",
+    "resume": "Semaine calme : Siri pilote les portes de garage, SmartThings rend son API payante, MaPrimeRénov' recentrée, GA4 mesure les réponses IA.",
     "fichier": "2026-12-21.html",
     "sections": [
       "veille-concurrentielle",
-      "paid-media"
+      "etude-marketing",
+      "paid-media",
+      "marketing-automation",
+      "tracking",
+      "seo-geo"
     ]
   },
   {
