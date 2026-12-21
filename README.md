@@ -11,7 +11,7 @@ Rapports hebdomadaires de veille (Europe) publiés en HTML via GitHub Pages.
 Chaque rapport reprend la structure de `rapports/2026-12-14.html` :
 
 - `<link rel="stylesheet" href="../assets/rapport.css">` dans le `<head>` et `<script src="../assets/onglets.js"></script>` avant `</body>`
-- un `<section data-onglet="Nom">` par onglet : Synthèse, Concurrents, Catégories, Prix, Brevets et appels d'offres, Tendances et actions
+- un `<section data-onglet="Nom">` par onglet : Synthèse, Concurrents, Catégories, Prix, Marketing (depuis le 28/12/2026 : un `<h3>` par section Étude marketing, Paid Media, Marketing automation, Tracking et performances, SEO et GEO), Brevets et appels d'offres, Tendances et actions
 - concurrents en `<div class="carte"><h3>Nom 🟢</h3>… <span class="impact">Impact pour Somfy : …</span></div>`
 - la fiabilité (🟢 🟡 🔴) écrite dans le texte de chaque élément : le filtre la détecte tout seul
 
