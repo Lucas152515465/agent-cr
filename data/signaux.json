@@ -302,5 +302,414 @@
   "sections": [
    "seo-geo"
   ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Alarmes et sécurité",
+  "acteur": "Verisure",
+  "pays": "Europe",
+  "titre": "Verisure confirme une proposition non engageante de CVC sur la totalité de son capital (18/12), discussions en cours",
+  "fiabilite": "🟢",
+  "impact": "Un rachat endetté peut changer les tarifs ou le rythme de recrutement : atout pour une alarme sans abonnement obligatoire",
+  "url": "https://mfn.se/all/a/verisure/verisure-plc-response-to-media-speculation-4e6aec35",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Volets roulants",
+  "acteur": "Velux (VKR) / StellaGroup",
+  "pays": "France",
+  "titre": "VKR Holding, propriétaire de Velux, a fait une offre pour StellaGroup (13 marques de volets, stores, portes de garage et portails) (06/11)",
+  "fiabilite": "🟢",
+  "impact": "Un grand fabricant pourrait revoir ses fournisseurs de moteurs : évaluer l'exposition de Somfy",
+  "url": "https://www.paipartners.com/mediaitem/vkr-holding-offers-to-acquire-stellagroup-from-pai-partners-and-icg/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Portails",
+  "acteur": "Hörmann",
+  "pays": "Allemagne",
+  "titre": "Hörmann annonce 1 700 m² à BAU 2027 avec portails assortis aux portes de garage, clôtures Holler et contrôle d'accès",
+  "fiabilite": "🟢",
+  "impact": "Hörmann vend tout l'accès de la maison : renforcer les alliances avec les autres fabricants de portails",
+  "url": "https://zuerichrundschau.ch/hoermann-bau-muenchen-2027-neuheiten/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Portes de garage",
+  "acteur": "Hörmann",
+  "pays": "Italie",
+  "titre": "Campagne Winter Selection sur les portes d'entrée isolantes, jusqu'au 28/02/2027",
+  "fiabilite": "🟡",
+  "impact": "Hörmann vend le confort thermique plutôt que la technique : un angle à reprendre pour les volets",
+  "url": "https://www.insidemarketing.it/campagna-hormann-winter-selection-inverno-2026/",
+  "sections": [
+   "paid-media",
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Volets roulants",
+  "acteur": "Becker-Antriebe",
+  "pays": "Allemagne",
+  "titre": "Avant R+T 2027 : kit solaire SK460, mini-centrale CC11, moteurs E29, Matter et SMI 3.0",
+  "fiabilite": "🟢",
+  "impact": "Becker comble son retard sur le solaire et la commande sans box : à comparer au RS100 Solar io et à TaHoma",
+  "url": "https://www.messe-stuttgart.de/r-t/en/news/newsroom/among-experts/translate-to-english-experten-newsroom-detail/becker-antriebe-at-r-t-2027-new-solutions-in-a-new-stand-concept/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Alarmes et sécurité",
+  "acteur": "Ajax Systems",
+  "pays": "Europe",
+  "titre": "Modèles de réglages réutilisables pour installateurs dans Ajax PRO (21/12)",
+  "fiabilite": "🟢",
+  "impact": "Ajax fait gagner du temps sur chantier : prévoir des profils réutilisables dans TaHoma Pro",
+  "url": "https://ajax.systems/blog/new-setting-templates/",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Portails",
+  "acteur": "Faac",
+  "pays": "Allemagne",
+  "titre": "Faac rachète Peters Türanlagen (Cologne) et Rubek (Australie) dans les portes automatiques (28/10)",
+  "fiabilite": "🟢",
+  "impact": "Faac achète du service en tertiaire : effet faible sur le résidentiel",
+  "url": "https://www.faac.it/news/faac-technologies-accelera-la-crescita-globale-con-due-acquisizioni-strategiche-in-germania-e-australia",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Volets roulants",
+  "acteur": "Selve",
+  "pays": "Allemagne",
+  "titre": "Selve prépare R+T 2027 : moteurs Solar 2.0, box Home 3 compatible Matter, moteurs Matter à l'étude",
+  "fiabilite": "🟢",
+  "impact": "Solaire et Matter deviennent la base de l'offre allemande : se distinguer sur la durée de vie et le service",
+  "url": "https://www.pressebox.de/pressemitteilung/selve-gmbh-co-kg/Auf-zur-R-T-2027-Neuer-SELVE-Messestand-trifft-auf-innovative-Solar-Antriebsgeneration-und-vieles-mehr/boxid/1321731",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Volets roulants",
+  "acteur": "Bubendorff",
+  "pays": "France",
+  "titre": "Nouveautés Bubendorff 2027 : moustiquaire intégrée iD4 et évolution des lames orientables",
+  "fiabilite": "🟡",
+  "impact": "Bubendorff vend le confort d'été avec le volet complet",
+  "url": "https://lacentrale-eco.com/conseils/volet-roulant-fermeture/bubendorff-nouveautes-2027.html",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Stores et protections solaires",
+  "acteur": "R+T Stuttgart",
+  "pays": "Allemagne",
+  "titre": "R+T 2027 du 15 au 19/02 : environ 1 000 exposants, Somfy, Nice et Selve nommés au prix de l'innovation",
+  "fiabilite": "🟢",
+  "impact": "La remise du prix le 14/02 est un moment de presse à préparer",
+  "url": "https://www.db-bauzeitung.de/news/rt-2027-in-stuttgart/",
+  "sections": [
+   "veille-concurrentielle",
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Portails",
+  "acteur": "Union européenne",
+  "pays": "Europe",
+  "titre": "Le règlement machines (UE 2023/1230) s'applique aux portails motorisés dès le 20/01/2027",
+  "fiabilite": "🟢",
+  "impact": "Fournir aux installateurs un guide simple de conformité : Faac communique déjà",
+  "url": "https://www.faac.it/news/regolamento-macchine-2027-cosa-cambia-per-cancelli-barriere-e-porte-automatiche",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Alarmes et sécurité",
+  "acteur": "SwitchBot",
+  "pays": "Monde",
+  "titre": "Serrure Lock Vision UWB (Aliro, Matter via Thread) annoncée pour le CES 2027",
+  "fiabilite": "🟡",
+  "impact": "L'ouverture sans geste créera la même attente sur le portail et le garage",
+  "url": "https://eng.pressbee.net/show5009541.html",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Maison connectée et domotique",
+  "acteur": "Shelly",
+  "pays": "Europe",
+  "titre": "Intrusion dans le cloud Shelly (17/12) : sauvegardes clients copiées, mots de passe à changer pour tous",
+  "fiabilite": "🟡",
+  "impact": "Préparer un message sur la protection des comptes TaHoma et le pilotage local",
+  "url": "https://matterhome.io/news/shelly-cloud-breach-password-change-firmware-pause",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Maison connectée et domotique",
+  "acteur": "Shelly",
+  "pays": "Europe",
+  "titre": "Bêta Matter via Thread sur huit modules Gen4 (23/12)",
+  "fiabilite": "🟡",
+  "impact": "Les petits modules passent à Thread : suivre l'arrivée de la commande de volets",
+  "url": "https://matterhome.io/news/shelly-gen4-matter-over-thread-beta",
+  "sections": [
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Télécommandes et commandes",
+  "acteur": "MatterCatalog",
+  "pays": "Monde",
+  "titre": "646 modèles de stores et moteurs de stores certifiés Matter fin décembre 2026",
+  "fiabilite": "🟡",
+  "impact": "La certification Matter ne suffit plus à se différencier",
+  "url": "https://mattercatalog.com/matter-certified",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Stores et protections solaires",
+  "acteur": "État",
+  "pays": "France",
+  "titre": "Budget 2027, article 30 : l'éco-PTZ s'ouvre aux protections solaires mobiles, décret et promulgation attendus",
+  "fiabilite": "🟢",
+  "impact": "Levier de vente à préparer, sans rien promettre avant le décret",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire.pdf",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Volets roulants",
+  "acteur": "Ignes",
+  "pays": "France",
+  "titre": "Ignes réclame la TVA à 5,5 % pour tous les volets roulants et stores (07/12)",
+  "fiabilite": "🟡",
+  "impact": "Soutenir la demande avec la filière",
+  "url": "https://www.batiweb.com/actualites/industrie/confort-ete-ignes-tva-protections-solaires-dpe-49742",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Stores et protections solaires",
+  "acteur": "Parlement",
+  "pays": "France",
+  "titre": "Projet de loi logement, avec les stores en copropriété à la majorité simple votés en novembre : Sénat les 13 et 14/01/2027",
+  "fiabilite": "🟢",
+  "impact": "Le logement collectif pourrait s'ouvrir aux stores motorisés sans fil",
+  "url": "https://www.senat.fr/dossier-legislatif/pjl25-801.html",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Alarmes et sécurité",
+  "acteur": "Ministère de l'Intérieur",
+  "pays": "France",
+  "titre": "216 256 cambriolages de logements sur douze mois à fin novembre 2026 (+1 %)",
+  "fiabilite": "🟡",
+  "impact": "Risque stable et saisonnier : préférer un discours de prévention",
+  "url": "https://www.degrouptest.com/actualite/cambriolages-pas-de-flambee-en-2026-mais-decembre-reste-un-mois-sensible",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Alarmes et sécurité",
+  "acteur": "Verisure",
+  "pays": "France",
+  "titre": "Baromètre Odoxa pour Verisure : 48 % des Français craignent un cambriolage pendant les fêtes, 28 % ont une vidéosurveillance",
+  "fiabilite": "🟡",
+  "impact": "La simulation de présence par les volets répond à cette crainte",
+  "url": "https://www.objetconnecte.com/cambriolage-fetes-videosurveillance-odoxa/",
+  "sections": [
+   "etude-marketing",
+   "veille-concurrentielle"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Volets roulants",
+  "acteur": "Marché allemand",
+  "pays": "Allemagne",
+  "titre": "Plus de 20 % des volets extérieurs produits en Allemagne en 2025 sont solaires, une première",
+  "fiabilite": "🟡",
+  "impact": "Le RS100 Solar io arrive sur un segment qui grossit",
+  "url": "https://www.gebaeudehuelle.net/rts-magazin/rts-aktuell/automatisierung-ohne-kabel-solarportfolio-weiter-ausgebaut",
+  "sections": [
+   "etude-marketing"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "État",
+  "pays": "France",
+  "titre": "Soldes d'hiver du 06/01 au 09/02/2027 : cinq semaines au lieu de quatre",
+  "fiabilite": "🟢",
+  "impact": "Caler les budgets et surveiller les prix de Nice et Came dès le 06/01",
+  "url": "https://entreprendre.service-public.gouv.fr/actualites/A17952",
+  "sections": [
+   "paid-media"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "Google",
+  "pays": "Europe",
+  "titre": "Google Ads : les campagnes Shopping en portefeuille hériteront des réglages d'exploration le 18/01/2027",
+  "fiabilite": "🟡",
+  "impact": "Vérifier les campagnes Shopping avant cette date, en pleines soldes",
+  "url": "https://searchengineland.com/google-expands-smart-bidding-exploration-to-shopping-campaigns-504597",
+  "sections": [
+   "paid-media"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "Google",
+  "pays": "Europe",
+  "titre": "Pas de publicité dans les réponses IA de Google dans l'Union européenne",
+  "fiabilite": "🟡",
+  "impact": "Seul le référencement permet d'apparaître dans ces réponses en France",
+  "url": "https://maccus.fr/en/google-ai-mode-ads/",
+  "sections": [
+   "paid-media",
+   "seo-geo"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "CNIL",
+  "pays": "France",
+  "titre": "Pixels de suivi dans les emails : la CNIL recueille les retours des entreprises jusqu'au 31/12/2026",
+  "fiabilite": "🟢",
+  "impact": "Contribuer et vérifier la conformité des newsletters installateurs et particuliers",
+  "url": "https://www.cnil.fr/fr/recommandation-pixels-retour-dexperience",
+  "sections": [
+   "marketing-automation",
+   "tracking"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "Klaviyo",
+  "pays": "Europe",
+  "titre": "Klaviyo publie 17 nouveautés le 21/12, dont la mesure de la personnalisation avec groupe témoin",
+  "fiabilite": "🟢",
+  "impact": "Reprendre la mesure par groupe témoin, quel que soit l'outil",
+  "url": "https://www.klaviyo.com/whats-new",
+  "sections": [
+   "marketing-automation"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "Meta",
+  "pays": "Monde",
+  "titre": "Meta active les événements automatiques sur les pixels existants après 30 jours de préavis",
+  "fiabilite": "🟡",
+  "impact": "Contrôler le pixel et refuser si le plan de taggage est complet",
+  "url": "https://powerads.group/news/meta-pixel-automatic-events-existing-pixels-30-day-opt-out/",
+  "sections": [
+   "tracking",
+   "paid-media"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "OpenAI",
+  "pays": "Monde",
+  "titre": "OpenAI explique le classement de ChatGPT : pertinence, fraîcheur, intention, mémoire",
+  "fiabilite": "🟢",
+  "impact": "Dater et mettre à jour les guides pratiques pour être cité",
+  "url": "https://www.seroundtable.com/openai-chatgpt-search-ranks-web-results-42844.html",
+  "sections": [
+   "seo-geo"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "Google",
+  "pays": "Monde",
+  "titre": "Google viserait bientôt les sites qui vendent de la visibilité IA",
+  "fiabilite": "🟡",
+  "impact": "Prudence avec les publi-rédactionnels vendus comme du GEO",
+  "url": "https://www.seroundtable.com/google-ai-visibility-site-reputation-abuse-42837.html",
+  "sections": [
+   "seo-geo"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Toutes catégories",
+  "acteur": "Google",
+  "pays": "Monde",
+  "titre": "Google retire un article qui conseillait llms.txt et les pages Markdown (20/12)",
+  "fiabilite": "🟢",
+  "impact": "Ne pas investir dans ces fichiers pour Google Search",
+  "url": "https://www.seroundtable.com/google-markdown-files-llms-txt-42805.html",
+  "sections": [
+   "seo-geo"
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "categorie": "Volets roulants",
+  "acteur": "Hôpitaux de Créteil",
+  "pays": "France",
+  "titre": "Accord-cadre avec lot stores et volets roulants plafonné à 10 M€ HT, offres closes le 01/12",
+  "fiabilite": "🟡",
+  "impact": "Suivre l'attribution : les titulaires auront besoin d'un fournisseur de moteurs",
+  "url": "https://semagora.com/marches-publics/chi-creteil/26-97545--accord-cadre-multi-attributaires-03-store-et-volet-roulant-06-vrd-07-faux-plafonds-08-sol-souple-09-peinture-revetement-mural-lessivage-12-electricite-incendie-14-fluides-medicaux-pou",
+  "sections": [
+   "veille-concurrentielle"
+  ]
  }
 ]
